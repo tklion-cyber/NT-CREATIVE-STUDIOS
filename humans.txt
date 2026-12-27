@@ -1,0 +1,9 @@
+/* TEAM */
+Studio: NT Creative Studios
+Founder: Nahom Tomas
+Location: Ethiopia
+Website: https://nt-creative-studios.onrender.com
+
+/* SITE */
+Built with semantic HTML, CSS and JavaScript.
+Hosted on Render.
