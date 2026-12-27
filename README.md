@@ -1,2 +1,1 @@
-# NT-CREATIVE-STUDIOS
-Creative design and digital branding projects
+NT Creative Studios multi-page responsive website. Routes: Home, About, Services and four service detail pages, Work and seven project profiles, Journal and three article pages, Contact/Project Brief, Process, Pricing, FAQ, Privacy and Terms. The SVG is a clean monogram extraction from the supplied brand poster; poster background and glow are excluded. Portfolio names are references only until source artwork, approvals and outcomes are verified. Inquiry form hands off to WhatsApp (+251922753649); static site does not store submissions. Privacy and Terms are drafts requiring legal review. Render static-site rewrite: /* /index.html 200.
