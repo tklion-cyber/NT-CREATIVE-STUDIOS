@@ -1,0 +1,3 @@
+Contact: https://nt-creative-studios.onrender.com/contact/
+Preferred-Languages: en
+Canonical: https://nt-creative-studios.onrender.com/.well-known/security.txt
