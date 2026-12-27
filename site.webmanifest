@@ -1,0 +1,15 @@
+{
+  "name": "NT Creative Studios",
+  "short_name": "NT Studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b09",
+  "theme_color": "#090b09",
+  "icons": [
+    {
+      "src": "/assets/nt-monogram.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
