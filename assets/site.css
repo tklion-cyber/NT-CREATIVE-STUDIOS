@@ -14,3 +14,24 @@ button{cursor:pointer}
 .project,.tile{transition:transform .2s ease,border-color .2s ease}
 #searchResults .tile{min-height:170px}
 @media(prefers-reduced-motion:reduce){.project,.tile{transition:none}}
+
+/* Portfolio, packages, identity and inquiry components */
+.status{display:block;margin-top:14px;color:#9aa89a;font-size:11px;line-height:1.6;letter-spacing:.04em}
+.project{min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.project p{max-width:34ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.filters button{border:1px solid #3a4638;background:transparent;color:#dce5d8;padding:10px 14px;border-radius:2px;font:inherit;font-size:11px;letter-spacing:.08em}
+.filters button.active{background:#b7e77b;color:#101510;border-color:#b7e77b}
+.tile.package{display:flex;flex-direction:column;align-items:flex-start;min-height:390px}
+.tile.package ul{padding-left:18px;line-height:1.9;color:#b8c1b6;font-size:14px}
+.tile.package .btn{margin-top:auto}
+.tile.package.featured{border-color:#9cce64;background:#111b10}
+.servicechecks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}
+.servicechecks .check{display:flex;align-items:center;gap:9px;color:#c8d0c5;font-size:13px}
+.servicechecks input{accent-color:#a8d66c;width:16px;height:16px}
+.field fieldset{border:1px solid #384136;padding:16px}
+.field legend{padding:0 7px;color:#c9d1c5;font-size:12px;letter-spacing:.07em}
+.identity-mark{min-height:340px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.identity-mark img{width:min(70%,260px);height:auto;max-height:250px;object-fit:contain}
+.skip-link{z-index:100}
+@media(max-width:700px){.servicechecks{grid-template-columns:1fr}.tile.package{min-height:unset}.identity-mark{min-height:250px}}
