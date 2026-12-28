@@ -106,7 +106,6 @@ button{cursor:pointer}
 
 
 /* NT CREATIVE STUDIOS — FUTURE / MINIMAL DESIGN SYSTEM v2 */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 :root{
  --bg:#080d17;--surface:#0e1726;--surface2:#121f31;--ink:#f1f5fa;--muted:#9aa9bd;
  --line:#d5e4f01c;--lime:#c7ff37;--emerald:#62e6d3;--gold:#9aa8ff;
