@@ -5,7 +5,7 @@
  if(!app)return;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- const path=(location.pathname.replace(/\\/+$/,'')||'/');
+ const path='/' + location.pathname.split('/').filter(Boolean).join('/');
  const make=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;};
  const profiles={
  'fieldlink':{type:'CONCEPT / STRATEGIC PROPOSAL',intro:'A proposed bridge between agricultural challenges and practical digital and engineering collaboration.',blocks:[['The opportunity','Explore how field information, sensors and engineering knowledge could support better agricultural decisions.'],['The concept','FIELDLINK brings farmers, field data, sensor systems, engineering and pilot-project thinking into one proposed framework.'],['Collaboration lens','The work explored Ethiopia–Russia agricultural technology cooperation and the value of measurable pilot projects.'],['Current stage','A concept and strategy presentation—not a deployed platform, verified partnership or completed agricultural intervention.']],tags:['Agriculture','Field data','Sensors','Engineering','Ethiopia–Russia']},
