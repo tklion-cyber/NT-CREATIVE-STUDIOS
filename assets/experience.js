@@ -1,71 +1,89 @@
-/* NT Creative Studios — motion, storytelling and page interaction layer */
+/* NT Creative Studios — stable interaction and navigation layer */
 (() => {
-  const app=document.getElementById('app'); if(!app)return;
-  const path=location.pathname.replace(/\/$/,'')||'/';
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const el=(tag,cls,html='')=>{const n=document.createElement(tag);if(cls)n.className=cls;n.innerHTML=html;return n;};
-  const studioNotes={
-    '/about':['The studio in practice','We bring creative disciplines together around one practical goal: make a brand easier to recognize, understand and choose.','Our work moves between identity systems, communication, content and digital experiences. The exact team, production capacity and delivery schedule are confirmed for each brief.',['Independent creative direction','Audience-first thinking','Clear project scope','Collaborative refinement']],
-    '/services':['One studio. Connected capabilities.','Choose a starting point. We can also combine disciplines when a project needs a joined-up solution.','Every engagement begins with a discovery conversation and a written scope so both sides understand what is being created.',['Brand identity','Digital communication','Visual production','Digital experiences']],
-    '/work':['How to read this portfolio','This archive includes identity references, strategic proposals, academic work, campaign planning and digital product concepts. Each project is labelled by its actual stage.','As approved artwork and project details become available, profiles can grow into complete case studies with context, process and deliverables.',['Verified artwork','Clear project role','Approved publication','Honest outcomes']],
-    '/journal':['A working notebook for better creative decisions','The journal explores useful ideas from design, marketing, technology and communication.','Original studio perspectives will be added as articles are prepared and reviewed.',['Brand thinking','Design systems','Digital growth','Creative technology']],
-    '/contact':['What happens after you reach out?','We review your message, clarify the goal and identify the most useful next step.','A first conversation is for understanding the opportunity. A formal project begins only after scope, timing, fees and terms are agreed in writing.',['Initial conversation','Scope discussion','Written proposal','Project kickoff']],
-    '/project-brief':['Before you send your brief','A few thoughtful details help us understand what you need and how to respond.','Avoid sharing passwords, payment-card details or confidential personal information in this form. Your inquiry is handed to WhatsApp; this static site does not store it.',['Your objective','Your audience','What you need','Your ideal timing']],
-    '/pricing':['What shapes a quotation?','A fair quote is based on the work required—not just the name of a service.','We confirm deliverables, complexity, production needs, review rounds, schedule and any third-party costs before pricing is finalized.',['Scope and deliverables','Creative complexity','Timeline and urgency','Production and licensing']],
-    '/process':['A process built around clarity','You will know what is being decided, what is being produced and what is needed from each side.','Review rounds, approval points, ownership and handover requirements are written into the agreed project scope.',['Brief and discovery','Direction approval','Production and review','Final handover']],
-    '/faq':['Still have a question?','If your situation is unusual or your project crosses several disciplines, send a short inquiry and we can clarify the best route.','We prefer clear expectations before a project begins.',['Project fit','Timing','Budget','Deliverables']]
-  };
-  const note=studioNotes[path];
-  if(note){
-    const section=el('section','section detail-band reveal','<div class="wrap detail-band-grid"><div><div class="kicker">THE NT WAY / '+String(Object.keys(studioNotes).indexOf(path)+1).padStart(2,'0')+'</div><h2 class="h2">'+note[0]+'</h2><p class="lead">'+note[1]+'</p><p class="muted">'+note[2]+'</p></div><div class="detail-points">'+note[3].map((v,i)=>'<div class="detail-point"><span>0'+(i+1)+'</span><b>'+v+'</b><i>↗</i></div>').join('')+'</div></div>');
-    const target=app.querySelector('.band')||app.querySelector('.section:last-child'); if(target&&path!='/work'&&path!='/journal')target.before(section);else app.append(section);
+ 'use strict';
+ const app=document.getElementById('app');
+ if(!app)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const path=(location.pathname.replace(/\\/+$/,'')||'/');
+ const make=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;};
+ const profiles={
+ 'fieldlink':{type:'CONCEPT / STRATEGIC PROPOSAL',intro:'A proposed bridge between agricultural challenges and practical digital and engineering collaboration.',blocks:[['The opportunity','Explore how field information, sensors and engineering knowledge could support better agricultural decisions.'],['The concept','FIELDLINK brings farmers, field data, sensor systems, engineering and pilot-project thinking into one proposed framework.'],['Collaboration lens','The work explored Ethiopia–Russia agricultural technology cooperation and the value of measurable pilot projects.'],['Current stage','A concept and strategy presentation—not a deployed platform, verified partnership or completed agricultural intervention.']],tags:['Agriculture','Field data','Sensors','Engineering','Ethiopia–Russia']},
+ 'harambee-campus-connect':{type:'DIGITAL PRODUCT CONCEPT / PROTOTYPE EXPLORATION',intro:'A connected campus experience bringing student information, activities and services into a proposed digital home.',blocks:[['The need','Students need a clearer way to discover campus information, clubs, activities and opportunities.'],['Product vision','The concept combines announcements, events, student clubs, a directory, lost-and-found and an AI assistant.'],['Prototype exploration','Development was explored with a practical focus on Android-friendly tools and a working prototype path.'],['Current stage','A concept and prototype exploration—not a launched or officially adopted university platform.']],tags:['Campus platform','Student experience','Mobile-first','AI assistant','Community']},
+ 'wheat-disease-protection-system':{type:'ACADEMIC ENGINEERING / FEASIBILITY CONCEPT',intro:'An Arduino-based monitoring and protection concept for wheat cultivation across five monitoring zones.',blocks:[['System concept','Five zones of 10 hectares each, for a proposed protected area of 50 hectares.'],['Monitoring','The plan uses five humidity sensors and five temperature sensors to monitor field conditions.'],['Response concept','Automatic fungicide spraying and ventilation were included in the proposed system design.'],['Economic analysis','Equipment costs, additional production, extra income and payback period were considered using illustrative RUB planning estimates—not supplier quotations or verified farm results.']],tags:['Arduino','Wheat','Sensors','Automation','50 hectares']},
+ 'eldana-supermarket-ict-security':{type:'EDUCATIONAL FIELD INVESTIGATION / REPORT',intro:'A practical ICT security assessment built around observations and facts supplied from a supermarket field investigation.',blocks:[['Observed environment','The field notes recorded one computer or POS terminal and the presence of CCTV.'],['Power continuity','A generator was reported as available.'],['Backup practice','External backups were described as being performed only when necessary; backup storage location was unknown.'],['Evidence discipline','Employee account practices and some backup details were not confirmed. The report keeps unknowns explicit rather than inventing controls or incidents.']],tags:['ICT security','Field investigation','CCTV','Backups','Risk awareness']},
+ 'harambee-university-campaigns':{type:'INSTITUTIONAL PLANNING / COMMUNICATION PROPOSALS',intro:'A collection of student-engagement and university communication planning work.',blocks:[['Student clubs','Digital Marketing Club planning included membership reporting and proposed collaborations with other Harambee clubs.'],['Events','Planning concepts included Culture Day, Innovation Week and creative technology presentations.'],['Promotion','A strategic marketing and sales promotion proposal explored promotion of Harambee-owned real estate, hotels, business rooms and halls.'],['Current stage','Planning documents and proposals—not proof that every proposed event or campaign was executed.']],tags:['Student engagement','Event concepts','Marketing','University communication','Proposals']}
+ };
+ // Add a universal, clearly labelled action dock to every route.
+ if(!document.querySelector('.nt-action-dock')){
+  const dock=make('nav','nt-action-dock');
+  dock.setAttribute('aria-label','Quick actions');
+  dock.innerHTML='<a class="primary" href="/project-brief/" aria-label="Start a project inquiry"><span class="dock-icon" aria-hidden="true">↗</span><span class="dock-label">START A PROJECT</span></a><a href="https://wa.me/251922753649" target="_blank" rel="noopener noreferrer" aria-label="Contact NT Creative Studios on WhatsApp"><span class="dock-icon" aria-hidden="true">◉</span><span class="dock-label">WHATSAPP</span></a>';
+  document.body.append(dock);
+ }
+ // Breadcrumbs clarify location and create a reliable route back.
+ const pagehero=app.querySelector('.pagehero');
+ if(pagehero&&!pagehero.querySelector('.nt-page-path')){
+  const wrap=pagehero.querySelector('.wrap');
+  if(wrap){const crumb=make('div','nt-page-path','<a href="/">NT / HOME</a><span aria-hidden="true">/</span><span>'+path.split('/').filter(Boolean).join(' / ').replaceAll('-',' ')+'</span>');wrap.prepend(crumb);}
+ }
+ // Add an animated orbit illustration to hero pages, without canvas or external libraries.
+ const hero=app.querySelector('.hero');
+ if(hero&&!hero.querySelector('.nt-hero-orbit')&&!reduced){const orbit=make('div','nt-hero-orbit','<i></i>');orbit.setAttribute('aria-hidden','true');hero.append(orbit);}
+ // Detailed project stories only on known project routes.
+ if(path.startsWith('/work/')){
+  const slug=path.split('/')[2],p=profiles[slug];
+  if(p){
+   const section=make('section','section project-deep-dive','<div class="wrap"><div class="kicker">PROJECT NOTES / '+p.type+'</div><h2 class="h2">Beyond the title.<br><span class="accent">Into the thinking.</span></h2><p class="lead">'+p.intro+'</p><div class="deep-grid">'+p.blocks.map((b,i)=>'<article class="deep-card"><span>0'+(i+1)+'</span><h3>'+b[0]+'</h3><p>'+b[1]+'</p></article>').join('')+'</div><div class="tag-row">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div><a class="btn primary" href="/project-brief/">DISCUSS A RELATED PROJECT ↗</a><p class="note">This profile is based on project context discussed with the founder. Original artwork, final deliverables, credits and publication permissions will be added only when confirmed.</p></div>');
+   app.append(section);
   }
-  if(path.startsWith('/services/')){
-    const panel=el('section','section capability-lab reveal','<div class="wrap"><div class="kicker">CAPABILITY LAB / BUILD A COMBINATION</div><h2 class="h2">Good ideas rarely live<br>in just one discipline.</h2><p class="muted">Select capabilities that may support your project. This is a planning aid, not a quote.</p><div class="cap-options">'+['Strategy','Identity','Content','Campaigns','Website','Motion'].map((v,i)=>'<button type="button" class="cap-chip" aria-pressed="false"><span>0'+(i+1)+'</span>'+v+'</button>').join('')+'</div><div class="cap-result" aria-live="polite">Choose one or more capabilities to see how disciplines can connect.</div><a class="btn" href="/project-brief/">TURN THIS INTO A BRIEF ↗</a></div>');
-    app.append(panel);
-    panel.querySelectorAll('.cap-chip').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('selected');b.setAttribute('aria-pressed',String(b.classList.contains('selected')));const chosen=[...panel.querySelectorAll('.selected')].map(x=>x.textContent.replace(/^0\d/,'').trim());panel.querySelector('.cap-result').textContent=chosen.length?chosen.join(' + ')+' — a connected scope to discuss in your project brief.':'Choose one or more capabilities to see how disciplines can connect.';}));
+  const framework=make('section','section','<div class="wrap"><div class="kicker">CASE STUDY STANDARD</div><h2 class="h2">Show the thinking.<br><span class="accent">Prove the outcome.</span></h2><div class="grid3 case-framework">'+[['01','Context','The organization, audience and situation.'],['02','Challenge','The specific problem or opportunity.'],['03','Direction','The strategic and creative choices.'],['04','Execution','The approved work and deliverables.'],['05','Outcome','Only results that can be verified.'],['06','Credits','The people, partners and permissions.']].map(x=>'<article class="tile"><small class="kicker">'+x[0]+'</small><h3>'+x[1]+'</h3><p>'+x[2]+'</p></article>').join('')+'</div></div>');
+  app.append(framework);
+ }
+ // Interactive capability builder, with a meaningful hand-off to the project brief.
+ if(path.startsWith('/services/')){
+  const panel=make('section','section capability-lab','<div class="wrap"><div class="kicker">CAPABILITY LAB / BUILD YOUR MIX</div><h2 class="h2">Connect the right<br><span class="accent">creative disciplines.</span></h2><p class="muted">Select what your project needs. Your selection will be carried into the project inquiry.</p><div class="cap-options">'+['Strategy','Identity','Content','Campaigns','Website','Motion'].map((v,i)=>'<button type="button" class="cap-chip" aria-pressed="false" data-cap="'+v+'"><span>0'+(i+1)+'</span>'+v+'</button>').join('')+'</div><div class="cap-result" aria-live="polite">Choose capabilities to build a connected project scope.</div><a class="btn primary" id="capBriefLink" href="/project-brief/">CONTINUE TO PROJECT BRIEF ↗</a></div>');
+  app.append(panel);
+  const update=()=>{const selected=[...panel.querySelectorAll('.cap-chip[aria-pressed="true"]')].map(b=>b.dataset.cap);panel.querySelector('.cap-result').textContent=selected.length?selected.join(' + ')+' — a connected scope to discuss with the studio.':'Choose capabilities to build a connected project scope.';panel.querySelector('#capBriefLink').href='/project-brief/?services='+encodeURIComponent(selected.join(', '));};
+  panel.querySelectorAll('.cap-chip').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on);update();}));
+ }
+ // Prefill project inquiry when arriving from a package or capability choice.
+ if(path==='/project-brief'){
+  const params=new URLSearchParams(location.search),service=params.get('services'),pack=params.get('package');
+  const form=app.querySelector('#briefForm');
+  if(form){
+   if(pack){const select=form.querySelector('[name="package"]');if(select){const match=[...select.options].find(o=>o.value.toLowerCase()===pack.toLowerCase()||o.text.toLowerCase()===pack.toLowerCase());if(match)select.value=match.value;}}
+   if(service){const notes=form.querySelector('[name="notes"]');if(notes)notes.value='Interested capabilities: '+service;}
+   if(!form.querySelector('.form-consent')){const p=make('p','form-consent','When you submit, WhatsApp opens with a prepared message. Review it before sending. This website does not store the inquiry.');form.append(p);}
   }
-  const profiles={
-    'fieldlink':{kind:'Concept / strategic proposal',intro:'A proposed bridge between agricultural challenges and practical digital and engineering collaboration.',sections:[['The opportunity','Explore how field information, sensors and engineering knowledge could support better agricultural decisions.'],['The concept','FIELDLINK brings farmers, field data, sensor systems, engineering and pilot-project thinking into one proposed framework.'],['Collaboration lens','The work explored Ethiopia–Russia agricultural technology cooperation and the value of measurable pilot projects.'],['Current stage','A concept and strategy presentation. It is not a deployed platform, verified partnership or completed agricultural intervention.']],tags:['Agriculture','Field data','Sensors','Engineering','Ethiopia–Russia']},
-    'harambee-campus-connect':{kind:'Digital product concept / prototype exploration',intro:'A connected campus experience bringing student information, activities and services into a proposed digital home.',sections:[['The need','Students need a clearer way to discover campus information, clubs, activities and opportunities.'],['Product vision','The concept combines announcements, events, student clubs, a directory, lost-and-found and an AI assistant.'],['Prototype exploration','Development was explored with a practical focus on Android-friendly tools and a working prototype path.'],['Current stage','A concept and prototype exploration—not a launched or officially adopted university platform.']],tags:['Campus platform','Student experience','Mobile-first','AI assistant','Community']},
-    'wheat-disease-protection-system':{kind:'Academic engineering / feasibility concept',intro:'An Arduino-based monitoring and protection concept for wheat cultivation across five monitoring zones.',sections:[['System concept','Five zones of 10 hectares each, for a proposed protected area of 50 hectares.'],['Monitoring','The plan uses five humidity sensors and five temperature sensors to monitor field conditions.'],['Response concept','Automatic fungicide spraying and ventilation were included in the proposed system design.'],['Economic analysis','Equipment costs, additional production, extra income and payback period were considered using illustrative RUB planning estimates—not supplier quotations or verified farm results.']],tags:['Arduino','Wheat','Sensors','Automation','50 hectares']},
-    'eldana-supermarket-ict-security':{kind:'Educational field investigation / report',intro:'A practical ICT security assessment built around observations and facts supplied from a supermarket field investigation.',sections:[['Observed environment','The field notes recorded one computer or POS terminal and the presence of CCTV.'],['Power continuity','A generator was reported as available.'],['Backup practice','External backups were described as being performed only when necessary; backup storage location was unknown.'],['Evidence discipline','Employee account practices and some backup details were not confirmed. The report keeps unknowns explicit rather than inventing controls or incidents.']],tags:['ICT security','Field investigation','CCTV','Backups','Risk awareness']},
-    'harambee-university-campaigns':{kind:'Institutional planning / communication proposals',intro:'A collection of student-engagement and university communication planning work.',sections:[['Student clubs','Digital Marketing Club planning included membership reporting and proposed collaborations with other Harambee clubs.'],['Events','Planning concepts included Culture Day, Innovation Week and creative technology presentations.'],['Promotion','A strategic marketing and sales promotion proposal explored promotion of Harambee-owned real estate, hotels, business rooms and halls.'],['Current stage','Planning documents and proposals. They are not presented as proof that every proposed event or campaign was executed.']],tags:['Student engagement','Event concepts','Marketing','University communication','Proposals']}
-  };
-  if(path.startsWith('/work/')){
-    const slug=path.split('/')[2],profile=profiles[slug];
-    if(profile){
-      const section=el('section','section project-deep-dive reveal','<div class="wrap"><div class="kicker">PROJECT NOTES / '+profile.kind.toUpperCase()+'</div><h2 class="h2">Beyond the title.<br><span class="accent">Into the thinking.</span></h2><p class="lead">'+profile.intro+'</p><div class="deep-grid">'+profile.sections.map((s,i)=>'<article class="deep-card"><span>0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('')+'</div><div class="tag-row">'+profile.tags.map(t=>'<span>'+t+'</span>').join('')+'</div><p class="note">This expanded profile is based on the studio work and project context discussed with the founder. Visual assets, final deliverables, credits and publication permissions should be added only when confirmed.</p></div>');
-      const existing=app.querySelector('.section'); if(existing)existing.after(section);else app.append(section);
-    }
-    const framework=el('section','section reveal','<div class="wrap"><div class="kicker">CASE STUDY FRAMEWORK</div><h2 class="h2">A project story should<br>show the thinking.</h2><div class="grid3 case-framework">'+[['01','Context','The organization, audience and situation.'],['02','Challenge','The specific problem or opportunity.'],['03','Direction','The strategic and creative choices.'],['04','Execution','The approved work and deliverables.'],['05','Outcome','Only results that can be verified.'],['06','Credits','The people, partners and permissions.']].map(x=>'<article class="tile"><small class="kicker">'+x[0]+'</small><h3>'+x[1]+'</h3><p>'+x[2]+'</p></article>').join('')+'</div></div>');app.append(framework);
-  }
-  if(path==='/project-brief'){const form=app.querySelector('#briefForm');if(form&&!form.querySelector('.form-consent'))form.append(el('p','form-consent','By continuing, you choose to open WhatsApp and share the details you entered with NT Creative Studios. Review the message before sending.'));}
-  // Graphic motion layer: a fine particle field in the hero, no external libraries.
-  const hero=app.querySelector('.hero');
-  if(hero&&!reduced){
-    const canvas=document.createElement('canvas');canvas.className='hero-particles';canvas.setAttribute('aria-hidden','true');hero.prepend(canvas);
-    const ctx=canvas.getContext('2d');let w=0,h=0,raf=0,points=[],mx=.5,my=.5;
-    const resize=()=>{const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);points=Array.from({length:Math.min(64,Math.floor(w*h/17000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.4,s:Math.random()*.35+.12,p:Math.random()*6.28}));};
-    const draw=()=>{ctx.clearRect(0,0,w,h);points.forEach((p,i)=>{p.p+=.012;p.y-=p.s*.25;if(p.y<0)p.y=h;const x=p.x+(mx-.5)*16+Math.sin(p.p)*5,y=p.y+(my-.5)*12;ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(199,255,55,'+(0.16+Math.sin(p.p)*.12)+')';ctx.fill();if(i%3===0){const q=points[(i+1)%points.length],dx=x-q.x,dy=y-q.y;if(dx*dx+dy*dy<11000){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(126,217,87,.07)';ctx.stroke();}}});raf=requestAnimationFrame(draw);};
-    resize();draw();addEventListener('resize',resize,{passive:true});hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduced)draw();});
-  }
-  // Progress line and gentle pointer aura.
-  const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
-  const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')';};addEventListener('scroll',update,{passive:true});update();
-  const aura=document.createElement('div');aura.className='pointer-aura';aura.setAttribute('aria-hidden','true');document.body.append(aura);
-  if(fine)addEventListener('pointermove',e=>{aura.style.setProperty('--px',e.clientX+'px');aura.style.setProperty('--py',e.clientY+'px');},{passive:true});
-  // Scroll reveals, with a stagger that remains subtle.
-  const targets=[...app.querySelectorAll('.section,.pagehero,.project,.tile,.card,.step,.deep-card')];targets.forEach((n,i)=>{n.classList.add('motion-ready');n.style.setProperty('--motion-delay',Math.min(i%6,5)*65+'ms');});
-  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}}),{threshold:.07,rootMargin:'0px 0px -30px 0px'});targets.forEach(n=>observer.observe(n));}else targets.forEach(n=>n.classList.add('is-visible'));
-  // Magnetic buttons and restrained card tilt on pointer devices.
-  if(fine&&!reduced){
-    app.querySelectorAll('.btn,.links .cta').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+(x*.07)+'px,'+(y*.12)+'px)';});b.addEventListener('pointerleave',()=>b.style.transform='');});
-    app.querySelectorAll('.project,.tile.package').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*2.8)+'deg) rotateX('+(-y*2.8)+'deg) translateY(-3px)';});card.addEventListener('pointerleave',()=>card.style.transform='');});
-  }
-  // Accessible navigation menu and external links.
-  const menu=document.getElementById('menu'),links=document.getElementById('links');
-  if(menu&&links){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Toggle navigation');menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(links.classList.contains('open'))));}
-  document.querySelectorAll('a[href^="https://"]').forEach(a=>{if(!a.hasAttribute('target')){a.target='_blank';a.rel='noopener noreferrer';}});
+ }
+ // Service filters and search results are built by app.js; make keyboard and state feedback explicit.
+ document.querySelectorAll('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',String(b.classList.contains('active')));b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});});
+ // Mobile navigation: one state, correct expanded label, Escape support.
+ const menu=document.getElementById('menu'),links=document.getElementById('links');
+ if(menu&&links){
+  menu.setAttribute('aria-controls','links');menu.setAttribute('aria-expanded',String(links.classList.contains('open')));menu.setAttribute('aria-label','Toggle navigation');
+  menu.addEventListener('click',()=>{const open=links.classList.contains('open');menu.setAttribute('aria-expanded',String(open));});
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+ }
+ // Add meaningful focus states and subtle scroll reveals. Content stays visible if JS/observer is unavailable.
+ const revealTargets=[...app.querySelectorAll('.section,.pagehero,.project,.tile,.card,.step,.deep-card')];
+ if(!reduced&&'IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+  revealTargets.forEach((node,i)=>{node.classList.add('motion-ready');node.style.setProperty('--motion-delay',Math.min(i%5,4)*55+'ms');observer.observe(node);});
+ }else revealTargets.forEach(node=>node.classList.add('is-visible'));
+ // Scroll progress indicator.
+ if(!document.querySelector('.scroll-progress')){
+  const bar=make('div','scroll-progress');bar.setAttribute('aria-hidden','true');document.body.append(bar);
+  const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';};
+  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();
+ }
+ // Gentle card tilt only on fine pointers; no layout shifts on touch devices.
+ if(fine&&!reduced){
+  app.querySelectorAll('.project,.tile.package').forEach(card=>{
+   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*2)+'deg) rotateX('+(-y*2)+'deg) translateY(-2px)';});
+   card.addEventListener('pointerleave',()=>{card.style.transform='';});
+  });
+ }
 })();
