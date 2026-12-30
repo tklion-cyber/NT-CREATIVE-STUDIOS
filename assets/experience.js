@@ -53,7 +53,7 @@
   const form=app.querySelector('#briefForm');
   if(form){
    if(pack){const select=form.querySelector('[name="package"]');if(select){const match=[...select.options].find(o=>o.value.toLowerCase()===pack.toLowerCase()||o.text.toLowerCase()===pack.toLowerCase());if(match)select.value=match.value;}}
-   if(service){const notes=form.querySelector('[name="notes"]');if(notes)notes.value='Interested capabilities: '+service;}
+   if(service){const notes=form.querySelector('[name="notes"]');if(notes)notes.value='Interested capabilities: '+service;const chosen=service.split(',').map(x=>x.trim().toLowerCase());form.querySelectorAll('[name="services"]').forEach(box=>{const v=box.value.toLowerCase();if(chosen.some(x=>x===v||v.includes(x)||x.includes(v)))box.checked=true;});}
    if(!form.querySelector('.form-consent')){const p=make('p','form-consent','When you submit, WhatsApp opens with a prepared message. Review it before sending. This website does not store the inquiry.');form.append(p);}
   }
  }
