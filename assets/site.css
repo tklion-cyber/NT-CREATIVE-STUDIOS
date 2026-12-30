@@ -340,3 +340,68 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);letter-spacin
  .nt-action-dock a{background:rgba(22,20,36,.97)}
 }
 @media(prefers-reduced-motion:reduce){.core:before,.core img,.ring,.nt-hero-orbit{animation:none!important}}
+
+
+/* Approved NT palette — user-selected final colors */
+:root{
+ --bg:#080D17;
+ --surface:#0E1726;
+ --surface2:#142238;
+ --ink:#F1F5FA;
+ --muted:#AAB8CC;
+ --line:#F1F5FA24;
+ --lime:#62E6D3;
+ --emerald:#62E6D3;
+ --gold:#9AA8FF;
+ --accent:#62E6D3;
+ --accent2:#9AA8FF;
+ --header:rgba(8,13,23,.88);
+}
+body{background:var(--bg);color:var(--ink)}
+::selection{background:#62E6D3;color:#080D17}
+.kicker,.accent,.brand span,.hero-bottom a,.project small,.step span,
+.deep-card>span,.detail-point span,.cap-chip span,.nt-page-path a,
+.nt-section-link,.nt-footer-utility a,.footgrid h4{color:#62E6D3}
+.h1 span{-webkit-text-stroke:1.5px #9AA8FF}
+.top{background:rgba(8,13,23,.88);border-color:#F1F5FA24}
+.links a:hover,.links a.active{color:#62E6D3}
+.links .cta{background:#62E6D3;border-color:#62E6D3;color:#080D17}
+.links .cta:hover{background:#9AA8FF;border-color:#9AA8FF;color:#080D17}
+.hero{background:radial-gradient(ellipse at 77% 44%,#9AA8FF35,transparent 35%),radial-gradient(ellipse at 13% 85%,#62E6D325,transparent 38%),linear-gradient(128deg,#080D17 0%,#0E1726 56%,#080D17 100%)}
+.hero:before{background-image:linear-gradient(#9AA8FF0D 1px,transparent 1px),linear-gradient(90deg,#9AA8FF0D 1px,transparent 1px)}
+.core:before{background:radial-gradient(circle,#62E6D325,transparent 68%)}
+.core img{filter:drop-shadow(0 0 28px #62E6D340)}
+.ring{border-color:#62E6D36B}.ring.r2{border-color:#9AA8FF80}.ring.r3{border-color:#62E6D350}
+.btn.primary{background:#62E6D3;border-color:#62E6D3;color:#080D17}
+.btn.primary:hover{background:#9AA8FF;border-color:#9AA8FF;color:#080D17}
+.btn:hover{border-color:#62E6D3;color:#62E6D3}
+.pagehero{background:radial-gradient(ellipse at 88% 16%,#9AA8FF35,transparent 35%),linear-gradient(135deg,#080D17,#0E1726 62%,#080D17)}
+.card h3 span{color:#62E6D3}.card:after{background:#62E6D3}
+.card:hover{background:linear-gradient(145deg,#142238,#0E1726)}
+.tile,.project{background:linear-gradient(145deg,#142238,#0E1726);border-color:#F1F5FA24}
+.tile:hover,.project:hover{border-color:#62E6D380;background:linear-gradient(145deg,#192B43,#0E1726)}
+.band{background:radial-gradient(ellipse at 50% 50%,#62E6D322,transparent 66%),#0E1726}
+.form{background:linear-gradient(145deg,#142238,#0E1726);border-color:#F1F5FA2B}
+.field input,.field textarea,.field select{background:#080D17;border-color:#F1F5FA38;color:#F1F5FA}
+.field input:focus,.field textarea:focus,.field select:focus{outline-color:#62E6D3;border-color:#62E6D3}
+.filters button:hover,.filters button.active{background:#62E6D3;border-color:#62E6D3;color:#080D17}
+.footer{background:#060B13;border-color:#F1F5FA24}
+.note{border-left-color:#9AA8FF;background:#9AA8FF0D}
+.identity-mark{background:radial-gradient(circle,#142238,#0E1726)}
+.detail-band,.capability-lab,.project-deep-dive{background:linear-gradient(135deg,#080D17,#0E1726 56%,#080D17)}
+.deep-card{background:#0E1726;border-color:#F1F5FA24}
+.tag-row span{border-color:#F1F5FA36;color:#C8D5E7}
+.cap-chip{background:#0E1726;border-color:#F1F5FA36;color:#F1F5FA}
+.cap-chip:hover,.cap-chip.selected{background:#62E6D3;border-color:#62E6D3;color:#080D17}
+.cap-chip.selected span{color:#080D17}
+.cap-result{border-color:#62E6D3;background:#62E6D30D;color:#DCE8F5}
+.scroll-progress{background:linear-gradient(90deg,#62E6D3,#9AA8FF);box-shadow:0 0 18px #62E6D355}
+.pointer-aura{background:radial-gradient(380px circle at var(--px,-500px) var(--py,-500px),#62E6D314,transparent 72%)}
+.nt-action-dock a{border-color:#62E6D380;background:rgba(8,13,23,.96);color:#62E6D3}
+.nt-action-dock a.primary{background:#62E6D3;border-color:#62E6D3;color:#080D17}
+.nt-action-dock a:hover{border-color:#9AA8FF}
+@media(max-width:700px){
+ .links{background:#0E1726}
+ .hero{background:radial-gradient(ellipse at 70% 38%,#9AA8FF35,transparent 40%),linear-gradient(145deg,#080D17,#0E1726 65%,#080D17)}
+ .nt-action-dock a{background:rgba(8,13,23,.98)}
+}
