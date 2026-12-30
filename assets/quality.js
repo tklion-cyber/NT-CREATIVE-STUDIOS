@@ -53,7 +53,8 @@
       const results = document.getElementById('searchResults');
       if (!input || !results) return;
       const query = input.value.trim().toLowerCase();
-      const matches = routeMap.filter(([name,url]) => (name + ' ' + url).toLowerCase().includes(query));
+      const keywords = { 'FIELDLINK':'agriculture wheat sensors engineering Ethiopia Russia', 'Harambee Campus Connect':'student clubs events directory lost found AI assistant', 'Wheat Disease Protection System':'Arduino wheat humidity temperature fungicide ventilation 50 hectares', 'Eldana Supermarket ICT Security':'CCTV generator backup POS field report', 'Harambee University Campaigns':'Culture Day Innovation Week digital marketing university promotion', 'Branding & creative design':'logo identity typography visual design', 'Digital marketing & communication':'social media campaigns content strategy', 'Media & visual production':'video editing motion graphics storytelling', 'Digital experiences & technology':'website UI UX digital products' };
+      const matches = routeMap.filter(([name,url]) => (name + ' ' + url + ' ' + (keywords[name] || '')).toLowerCase().includes(query));
       results.innerHTML = matches.length
         ? matches.map(([name,url]) => '<a class="tile" href="' + url + '"><small class="kicker">OPEN PAGE ↗</small><h3>' + name + '</h3><p>' + url + '</p></a>').join('')
         : '<div class="tile"><h3>No matching page found.</h3><p>Try a different phrase, browse the services or contact the studio directly.</p><a class="btn" href="/contact/">CONTACT THE STUDIO ↗</a></div>';
@@ -93,6 +94,31 @@
         if (field.checkValidity()) field.removeAttribute('aria-invalid');
       });
     });
+  }
+
+  // Close the mobile navigation when the visitor taps outside it or follows a route.
+  const mobileMenu = document.getElementById('menu');
+  const mobileLinks = document.getElementById('links');
+  if (mobileMenu && mobileLinks) {
+    document.addEventListener('pointerdown', event => {
+      if (!mobileLinks.contains(event.target) && !mobileMenu.contains(event.target) && mobileLinks.classList.contains('open')) {
+        mobileLinks.classList.remove('open');
+        mobileMenu.setAttribute('aria-expanded','false');
+      }
+    });
+    mobileLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mobileLinks.classList.remove('open');
+      mobileMenu.setAttribute('aria-expanded','false');
+    }));
+  }
+
+  // Add a compact route-aware page utility to the footer on long pages.
+  const footer = document.getElementById('foot');
+  if (footer && !footer.querySelector('.nt-footer-utility')) {
+    const utility = document.createElement('div');
+    utility.className = 'nt-footer-utility wrap';
+    utility.innerHTML = '<a href="/search/">SEARCH THE STUDIO ↗</a><a href="/project-brief/">START A PROJECT ↗</a><a href="#app">BACK TO TOP ↑</a>';
+    footer.append(utility);
   }
 
   // Make external contact actions explicit and prevent empty links from appearing clickable.
